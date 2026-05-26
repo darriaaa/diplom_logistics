@@ -1,0 +1,133 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  CLIENT
+  ADMIN
+}
+
+enum OrderStatus {
+  CREATED
+  PAID
+  PROCESSING
+  IN_TRANSIT
+  COMPLETED
+  CANCELLED
+}
+
+enum PaymentStatus {
+  CREATED
+  PAID
+  FAILED
+  REFUNDED
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  name         String
+  passwordHash String
+  phone        String?
+  city         String?
+  company      String?
+  clientType   String    @default("Фізична особа")
+  role         UserRole  @default(CLIENT)
+  sessions     Session[]
+  orders       Order[]
+  addresses    Address[]
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+}
+
+model Address {
+  id        String   @id @default(cuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  city      String
+  address   String
+  createdAt DateTime @default(now())
+}
+
+model LogisticsService {
+  id            String      @id
+  titleUa       String
+  titleEn       String
+  category      String
+  descriptionUa String
+  descriptionEn String
+  priceUah      Int
+  etaUa         String
+  weightClass   String
+  speed         String
+  options       String[]
+  badges        String[]
+  icon          String
+  accent        String
+  orderItems    OrderItem[]
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+}
+
+model Order {
+  id              String       @id @default(cuid())
+  orderNumber     String       @unique
+  trackingNumber  String       @unique
+  userId          String
+  user            User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  customerName    String
+  customerPhone   String
+  customerEmail   String
+  senderCity      String
+  senderAddress   String
+  receiverCity    String
+  receiverAddress String
+  deliveryDate    String?
+  comment         String?
+  totalUah        Int
+  status          OrderStatus  @default(CREATED)
+  items           OrderItem[]
+  payment         Payment?
+  createdAt       DateTime     @default(now())
+  updatedAt       DateTime     @updatedAt
+}
+
+model OrderItem {
+  id        String           @id @default(cuid())
+  orderId   String
+  order     Order            @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  serviceId String
+  service   LogisticsService @relation(fields: [serviceId], references: [id])
+  qty       Int              @default(1)
+  priceUah  Int
+}
+
+model Payment {
+  id        String        @id @default(cuid())
+  orderId   String        @unique
+  order     Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  provider  String        @default("WitePay Checkout")
+  invoiceId String        @unique
+  method    String
+  amountUah Int
+  feeUah    Int
+  status    PaymentStatus @default(CREATED)
+  paidAt    DateTime?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+}

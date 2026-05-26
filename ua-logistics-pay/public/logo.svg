@@ -1,0 +1,9 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="512" height="512" rx="128" fill="#0B1220"/>
+  <path d="M122 315V189h43l76 76v50h-44l-50-50v50h-25Z" fill="#FFD24D"/>
+  <path d="M252 189h138v38h-94v33h78v38h-78v55h-44V189Z" fill="#EAF2FF"/>
+  <circle cx="166" cy="352" r="24" fill="#1F6FEB"/>
+  <circle cx="349" cy="352" r="24" fill="#1F6FEB"/>
+  <path d="M108 359h70M321 359h57M190 359h119" stroke="#EAF2FF" stroke-width="18" stroke-linecap="round"/>
+  <text x="256" y="440" text-anchor="middle" font-family="Arial, sans-serif" font-size="38" font-weight="800" fill="#EAF2FF">NovaLogix UA</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg width="720" height="420" viewBox="0 0 720 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="720" height="420" rx="32" fill="#0B1220"/>
+  <rect x="72" y="78" width="280" height="180" rx="24" fill="#132033" stroke="#29415F"/>
+  <rect x="104" y="118" width="180" height="18" rx="9" fill="#FFD24D"/>
+  <rect x="104" y="166" width="210" height="14" rx="7" fill="#586B84"/>
+  <rect x="104" y="199" width="142" height="14" rx="7" fill="#586B84"/>
+  <rect x="418" y="96" width="210" height="260" rx="28" fill="#F8FBFF"/>
+  <rect x="450" y="134" width="146" height="16" rx="8" fill="#1F6FEB"/>
+  <rect x="450" y="181" width="146" height="48" rx="14" fill="#EAF2FF"/>
+  <rect x="450" y="245" width="146" height="48" rx="14" fill="#FFD24D"/>
+  <circle cx="180" cy="306" r="42" fill="#1F6FEB"/>
+  <path d="M164 307l12 12 25-32" stroke="white" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M352 182C378 182 392 182 418 182" stroke="#FFD24D" stroke-width="7" stroke-linecap="round"/>
+  <path d="M352 222C378 222 392 222 418 222" stroke="#1F6FEB" stroke-width="7" stroke-linecap="round"/>
+  <text x="212" y="62" text-anchor="middle" font-family="Arial" font-size="22" font-weight="800" fill="#FFFFFF">WitePay Checkout</text>
+  <text x="523" y="80" text-anchor="middle" font-family="Arial" font-size="18" font-weight="700" fill="#FFFFFF">Оплата у гривні</text>
+</svg>

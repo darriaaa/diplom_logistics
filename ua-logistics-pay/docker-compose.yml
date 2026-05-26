@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: nexroute-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: nexroute_db
+      POSTGRES_USER: nexroute
+      POSTGRES_PASSWORD: nexroute_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - nexroute_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nexroute -d nexroute_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build: .
+    container_name: nexroute-web
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://nexroute:nexroute_password@db:5432/nexroute_db?schema=public
+      SESSION_SECRET: nexroute-docker-secret-change-me
+      NEXT_PUBLIC_APP_URL: http://localhost:3000
+    ports:
+      - "3001:3000"
+    command: ["sh", "./docker-entrypoint.sh"]
+
+volumes:
+  nexroute_pgdata:

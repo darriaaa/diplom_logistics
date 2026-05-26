@@ -1,0 +1,37 @@
+{
+  "name": "nexroute-logistics-fullstack",
+  "version": "2.0.0",
+  "private": true,
+  "description": "NexRoute — багатосторінкова система логістичних послуг з PostgreSQL, Prisma, авторизацією, кабінетом клієнта, checkout і Docker.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "type-check": "tsc --noEmit",
+    "db:push": "prisma db push",
+    "db:seed": "prisma db seed",
+    "db:studio": "prisma studio",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.1",
+    "bcryptjs": "3.0.2",
+    "next": "15.5.18",
+    "prisma": "6.19.1",
+    "react": "19.0.0",
+    "react-dom": "19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "20.14.15",
+    "@types/react": "19.0.10",
+    "@types/react-dom": "19.0.4",
+    "typescript": "5.8.3"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.mjs"
+  },
+  "overrides": {
+    "postcss": "8.5.10"
+  }
+}
